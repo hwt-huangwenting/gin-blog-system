@@ -1,0 +1,69 @@
+{{ define "modules/article/html/edit" }}
+    {{ template "templates/layouts/html/head" .}}
+    {{ template "templates/layouts/html/navbar" .}}
+    {{ template "templates/layouts/html/header" .}}
+
+    <div class="col-md-12 col-xs-12">
+        <form class="article-form-container" action="/articles/update/{{.article.ID}}" 
+              method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label class="h4 form-control-label" for="title">标题</label>
+                <input type="text" class="form-control" name="title" id="title" 
+                       value="{{ .article.Title }}" required>
+                <span class="text-danger">{{ .ERRORS.title }}</span>
+            </div>
+
+            <div class="form-group">
+                <label class="h4 form-control-label" for="content">内容</label>
+                <textarea class="form-control" name="content" id="content" 
+                          rows="10" required>{{ .article.Content }}</textarea>
+                <span class="text-danger">{{ .ERRORS.content }}</span>
+            </div>
+
+            <!-- 显示现有附件 -->
+            {{ if .article.Files }}
+            <div class="form-group">
+                <label class="h4 form-control-label">现有附件</label>
+                <div class="file-list">
+                    {{ range .article.Files }}
+                    <div class="file-item">
+                        <div class="file-preview">
+                            {{ if .IsImage }}
+                                <img src="/uploads/files/{{ .Path }}" alt="{{ .Filename }}">
+                            {{ else }}
+                                <i class="fas fa-file"></i>
+                            {{ end }}
+                        </div>
+                        <span class="file-name">{{ .Filename }}</span>
+                        <div class="file-actions">
+                            <label class="checkbox-inline">
+                                <input type="checkbox" name="delete_files[]" value="{{ .ID }}"> 删除
+                            </label>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            <!-- 添加新附件 -->
+            <div class="form-group">
+                <label class="h4 form-control-label" for="files">添加新附件</label>
+                <input type="file" class="form-control-file" name="files[]" id="files" 
+                       multiple accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx">
+                <small class="form-text text-muted">
+                    支持的文件类型: 图片(jpg, jpeg, png, gif), 文档(pdf, doc, docx)<br>
+                    单个文件大小限制: 10MB
+                </small>
+                <span class="text-danger">{{ .ERRORS.files }}</span>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-primary">更新</button>
+            </div>
+        </form>
+    </div>
+
+    {{ template "templates/layouts/html/footer" .}}
+    {{ template "templates/layouts/html/foot" .}}
+{{ end }} 

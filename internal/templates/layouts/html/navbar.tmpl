@@ -1,0 +1,57 @@
+{{ define "templates/layouts/html/navbar" }}
+    <!-- Begin Nav
+        ================================================== -->
+    <nav class="navbar navbar-toggleable-md navbar-light bg-white fixed-top mediumnavigation">
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="container">
+            <!-- Begin Logo -->
+            <a class="navbar-brand" href="/">
+                <img src="/assets/img/logo.png" alt="logo">
+            </a>
+            <!-- End Logo -->
+            <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+                <!-- Begin Menu -->
+                <ul class="navbar-nav ml-auto">
+                    {{ if and .AUTH (ne .AUTH nil) }}
+                        <li class="nav-item dropdown">
+                            <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                                <img class="float-left profile-thumbnail" src="{{ .AUTH.Image }}" alt="{{ .AUTH.Name }}">
+                                <span>{{ .AUTH.Name }}</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="/articles/create">写文章</a>
+                                <a class="dropdown-item" href="/profile">个人信息</a>
+                                <div class="dropdown-divider"></div>
+                                <form action="/logout" method="POST" class="dropdown-item-form">
+                                    <button type="submit" class="dropdown-item">退出登录</button>
+                                </form>
+                            </div>
+                        </li>
+                    {{ else }}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login">登录</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/register">注册</a>
+                        </li>
+                    {{ end }}
+                </ul>
+                <!-- End Menu -->
+                <!-- Begin Search -->
+                <form class="form-inline my-2 my-lg-0" action="/search" method="GET">
+                    <input class="form-control mr-sm-2" type="text" name="q" placeholder="搜索文章..." required>
+                    <button type="submit" class="search-icon border-0 bg-transparent">
+                        <svg class="svgIcon-use" width="25" height="25" viewbox="0 0 25 25">
+                            <path d="M20.067 18.933l-4.157-4.157a6 6 0 1 0-.884.884l4.157 4.157a.624.624 0 1 0 .884-.884zM6.5 11c0-2.62 2.13-4.75 4.75-4.75S16 8.38 16 11s-2.13 4.75-4.75 4.75S6.5 13.62 6.5 11z"></path>
+                        </svg>
+                    </button>
+                </form>
+                <!-- End Search -->
+            </div>
+        </div>
+    </nav>
+    <!-- End Nav
+    ================================================== -->
+{{ end }}

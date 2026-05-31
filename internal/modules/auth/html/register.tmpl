@@ -1,0 +1,42 @@
+{{ define "modules/auth/html/register" }}
+    {{ template "templates/layouts/html/head" .}}
+    {{ template "templates/layouts/html/navbar" .}}
+
+    <div class="container">
+        <div class="auth">
+            <div class="auth-triangle"></div>
+            
+            <h2 class="auth-header">注册</h2>
+
+            <form class="auth-container" method="POST" action="/register">
+                <p>
+                    <input type="text" name="name" placeholder="用户名" 
+                           value="{{ range .OLD.name }}{{.}}{{end}}" required>
+                    <span class="text-danger">{{ .ERRORS.name }}</span>
+                </p>
+                <p>
+                    <input type="email" name="email" placeholder="邮箱" 
+                           value="{{ range .OLD.email }}{{.}}{{end}}" required>
+                    <span class="text-danger">{{ .ERRORS.email }}</span>
+                </p>
+                <p>
+                    <input type="password" name="password" placeholder="密码" required>
+                    <span class="text-danger">{{ .ERRORS.password }}</span>
+                </p>
+                <p>
+                    <input type="password" name="password_confirmation" 
+                           placeholder="确认密码" required>
+                </p>
+                <p>
+                    <button type="submit">注册</button>
+                </p>
+                <p class="text-center">
+                    已有账号? <a href="/login">立即登录</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    {{ template "templates/layouts/html/footer" .}}
+    {{ template "templates/layouts/html/foot" .}}
+{{ end }} 

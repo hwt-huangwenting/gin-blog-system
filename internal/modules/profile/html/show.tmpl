@@ -1,0 +1,67 @@
+{{ define "modules/profile/html/show" }}
+    {{ template "templates/layouts/html/head" .}}
+    {{ template "templates/layouts/html/navbar" .}}
+    {{ template "templates/layouts/html/header" .}}
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="profile-container">
+                    <!-- 个人信息头部 -->
+                    <div class="profile-header">
+                        <div class="profile-image">
+                            <img src="{{ .user.Image }}" alt="{{ .user.Name }}" class="profile-avatar">
+                        </div>
+                        <h1>个人信息</h1>
+                    </div>
+
+                    <!-- 个人信息表单 -->
+                    <form action="/profile/update" method="POST" class="profile-form">
+                        <!-- 用户名 -->
+                        <div class="form-group">
+                            <label for="name">用户名</label>
+                            <input type="text" class="form-control" id="name" name="name" 
+                                   value="{{ .user.Name }}" required>
+                            <span class="text-danger">{{ .ERRORS.name }}</span>
+                        </div>
+
+                        <!-- 邮箱 -->
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   value="{{ .user.Email }}" required>
+                            <span class="text-danger">{{ .ERRORS.email }}</span>
+                        </div>
+
+                <div class="form-group">
+                    <label for="password">新密码 (如不修改请留空)</label>
+                    <input type="password" class="form-control" id="password" name="password">
+                    <span class="text-danger">{{ .ERRORS.password }}</span>
+                </div>
+
+                            <div class="form-group">
+                                <label for="password_confirmation">确认新密码</label>
+                                <input type="password" class="form-control" id="password_confirmation" 
+                                       name="password_confirmation">
+                            </div>
+                        </div>
+
+                {{ if .ERRORS.error }}
+                <div class="alert alert-danger">
+                    {{ .ERRORS.error }}
+                </div>
+                {{ end }}
+
+                        <!-- 提交按钮 -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">更新信息</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ template "templates/layouts/html/footer" .}}
+    {{ template "templates/layouts/html/foot" .}}
+{{ end }} 

@@ -1,0 +1,33 @@
+{{ define "modules/auth/html/login" }}
+    {{ template "templates/layouts/html/head" .}}
+    {{ template "templates/layouts/html/navbar" .}}
+
+    <div class="container">
+        <div class="auth">
+            <div class="auth-triangle"></div>
+            
+            <h2 class="auth-header">登录</h2>
+
+            <form class="auth-container" method="POST" action="/login">
+                <p>
+                    <input type="email" name="email" placeholder="邮箱" 
+                           value="{{ range .OLD.email }}{{.}}{{end}}" required>
+                    <span class="text-danger">{{ .ERRORS.email }}</span>
+                </p>
+                <p>
+                    <input type="password" name="password" placeholder="密码" required>
+                    <span class="text-danger">{{ .ERRORS.password }}</span>
+                </p>
+                <p>
+                    <button type="submit">登录</button>
+                </p>
+                <p class="text-center">
+                    还没有账号? <a href="/register">立即注册</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    {{ template "templates/layouts/html/footer" .}}
+    {{ template "templates/layouts/html/foot" .}}
+{{ end }} 

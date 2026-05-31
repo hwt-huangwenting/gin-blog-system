@@ -1,0 +1,53 @@
+{{ define "modules/search/html/index" }}
+    {{ template "templates/layouts/html/head" .}}
+    {{ template "templates/layouts/html/navbar" .}}
+    {{ template "templates/layouts/html/header" .}}
+
+    <!-- Begin Search Results
+    ================================================== -->
+    <div class="container">
+        <div class="section-title">
+            {{ if .Query }}
+                <h2><span>搜索 "{{ .Query }}" 的结果 ({{ .Count }})</span></h2>
+            {{ else }}
+                <h2><span>请输入搜索关键词</span></h2>
+            {{ end }}
+        </div>
+
+        <div class="card-columns listrecent">
+            {{ if .Articles }}
+                {{ range .Articles }}
+                <!-- begin post -->
+                <div class="card">
+                    <div class="card-block">
+                        <h2 class="card-title">
+                            <a href="/articles/{{.ID}}">{{ .Title }}</a>
+                        </h2>
+                        <p class="card-text">{{ .Content }}</p>
+                        <div class="metafooter">
+                            <div class="wrapfooter">
+                                <span class="author-meta">
+                                    <span class="post-name">作者: {{ .User.Name }}</span><br/>
+                                    <span class="post-date">发布于: {{ .CreatedAt.Format "2006-01-02" }}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end post -->
+                {{ end }}
+            {{ else }}
+                {{ if .Query }}
+                    <div class="col-md-12">
+                        <p class="text-muted">没有找到相关文章</p>
+                    </div>
+                {{ end }}
+            {{ end }}
+        </div>
+    </div>
+    <!-- End Search Results
+    ================================================== -->
+
+    {{ template "templates/layouts/html/footer" .}}
+    {{ template "templates/layouts/html/foot" .}}
+{{ end }} 

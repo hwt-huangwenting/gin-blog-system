@@ -1,0 +1,42 @@
+{{ define "modules/article/html/create" }}
+    {{ template "templates/layouts/html/head" .}}
+    {{ template "templates/layouts/html/navbar" .}}
+    {{ template "templates/layouts/html/header" .}}
+
+    <!-- Begin Form
+    ================================================== -->
+    <div class="col-md-12 col-xs-12">
+        <form class="article-form-container" action="/articles/store" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label class="h4 form-control-label" for="title">标题</label>
+                <input type="text" class="form-control" name="title" id="title" placeholder="标题" required="" value="{{ range .OLD.title }}{{.}}{{end}}">
+                <span class="text-danger">{{ .ERRORS.title }}</span>
+            </div>
+
+            <div class="form-group">
+                <label class="h4 form-control-label" for="content">内容</label>
+                <textarea class="form-control" name="content" id="content" placeholder="内容" required="" rows="10">{{ range .OLD.content }}{{.}}{{end}}</textarea>
+                <span class="text-danger">{{ .ERRORS.content }}</span>
+            </div>
+
+            <div class="form-group">
+                <label class="h4 form-control-label" for="files">附件</label>
+                <input type="file" class="form-control-file" name="files" id="files" multiple accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx">
+                <small class="form-text text-muted">
+                    支持的文件类型: 图片(jpg, jpeg, png, gif), 文档(pdf, doc, docx)<br>
+                    单个文件大小限制: 10MB
+                </small>
+                <span class="text-danger">{{ .ERRORS.files }}</span>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+    <!-- End Form
+    ================================================== -->
+
+    {{ template "templates/layouts/html/footer" .}}
+    {{ template "templates/layouts/html/foot" .}}
+{{ end }}
