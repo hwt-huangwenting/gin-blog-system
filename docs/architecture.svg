@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 604" width="880" height="604" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="880" height="604" fill="#ffffff"/>
+
+  <!-- 左侧：启动与模块 -->
+  <rect x="28" y="28" width="300" height="112" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="44" y="52" font-size="13" font-weight="600" fill="#1f2328">cmd/ — Cobra CLI</text>
+  <text x="44" y="74" font-size="11.5" fill="#57606a">serve · migrate · seed · clean</text>
+  <text x="44" y="92" font-size="11.5" fill="#57606a">check-password</text>
+  <text x="44" y="114" font-size="11" fill="#8c959f">入口统一，运维命令与 Web 服务解耦</text>
+  <text x="44" y="130" font-size="11" fill="#8c959f">（无参数执行时打印帮助）</text>
+
+  <rect x="28" y="160" width="300" height="196" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="44" y="184" font-size="13" font-weight="600" fill="#1f2328">pkg/bootstrap — 启动编排</text>
+  <text x="44" y="208" font-size="11.5" fill="#57606a">1  config.Set()      viper 读取 config.yml</text>
+  <text x="44" y="228" font-size="11.5" fill="#57606a">2  database.Connect()   GORM + 连接池探活</text>
+  <text x="44" y="248" font-size="11.5" fill="#57606a">3  routing.Init()   gin.Default()</text>
+  <text x="44" y="268" font-size="11.5" fill="#57606a">4  sessions.Start()  cookie 存储</text>
+  <text x="44" y="288" font-size="11.5" fill="#57606a">5  static / html 资源加载</text>
+  <text x="44" y="308" font-size="11.5" fill="#57606a">6  RegisterRoutes()  注册模块路由</text>
+  <text x="44" y="328" font-size="11.5" fill="#57606a">7  Serve()  监听 host:port</text>
+  <text x="44" y="348" font-size="11" fill="#8c959f">顺序即依赖，启动失败时快速失败</text>
+
+  <rect x="28" y="376" width="300" height="120" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="44" y="400" font-size="13" font-weight="600" fill="#1f2328">internal/modules — 按业务切分</text>
+  <text x="44" y="422" font-size="11.5" fill="#57606a">user     认证 / 个人资料</text>
+  <text x="44" y="442" font-size="11.5" fill="#57606a">article  文章 / 评论 / 附件</text>
+  <text x="44" y="462" font-size="11.5" fill="#57606a">home     首页 · search  搜索结果页</text>
+  <text x="44" y="484" font-size="11" fill="#8c959f">每个模块自带 controllers / services /</text>
+
+  <rect x="28" y="516" width="300" height="60" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="4 3"/>
+  <text x="44" y="540" font-size="11.5" fill="#57606a">repositories / routes / models / html /</text>
+  <text x="44" y="560" font-size="11.5" fill="#57606a">requests / responses —— 改动不出模块</text>
+
+  <!-- 右侧：请求链路 -->
+  <text x="392" y="44" font-size="11" fill="#8c959f" letter-spacing="1">HTTP 请求链路</text>
+
+  <rect x="392" y="56" width="456" height="52" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="412" y="78" font-size="12.5" font-weight="600" fill="#1f2328">浏览器 · 表单 / 链接</text>
+  <text x="412" y="96" font-size="11" fill="#57606a">服务端渲染 HTML + Cookie 会话，无前端构建</text>
+
+  <path d="M620 108 L620 130" stroke="#0969da" stroke-width="1.4" fill="none"/>
+  <path d="M616 125 L620 131 L624 125" stroke="#0969da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <rect x="392" y="132" width="456" height="60" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="412" y="155" font-size="12.5" font-weight="600" fill="#1f2328">gin.Engine · 路由与静态资源</text>
+  <text x="412" y="175" font-size="11" fill="#57606a">/  /search  /articles/*  /login  /register  /profile   ·   /assets  /uploads</text>
+
+  <path d="M620 192 L620 214" stroke="#0969da" stroke-width="1.4" fill="none"/>
+  <path d="M616 209 L620 215 L624 209" stroke="#0969da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <rect x="392" y="216" width="456" height="60" rx="8" fill="#eef6ff" stroke="#9ac7f0"/>
+  <text x="412" y="239" font-size="12.5" font-weight="600" fill="#1f2328">中间件 IsAuth() / IsGuest()</text>
+  <text x="412" y="259" font-size="11" fill="#57606a">从 Session 取 auth（用户 ID）→ 查库校验 → 未登录 302 到 /login</text>
+
+  <path d="M620 276 L620 298" stroke="#0969da" stroke-width="1.4" fill="none"/>
+  <path d="M616 293 L620 299 L624 293" stroke="#0969da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <rect x="392" y="300" width="456" height="60" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="412" y="323" font-size="12.5" font-weight="600" fill="#1f2328">Controller</text>
+  <text x="412" y="343" font-size="11" fill="#57606a">绑定并校验请求 → 调用 Service → 渲染模板 / 302 重定向</text>
+
+  <path d="M620 360 L620 382" stroke="#0969da" stroke-width="1.4" fill="none"/>
+  <path d="M616 377 L620 383 L624 377" stroke="#0969da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <rect x="392" y="384" width="456" height="60" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="412" y="407" font-size="12.5" font-weight="600" fill="#1f2328">Service · 业务规则</text>
+  <text x="412" y="427" font-size="11" fill="#57606a">只依赖 Repository 接口，返回 responses 结构而不是裸模型</text>
+
+  <path d="M620 444 L620 466" stroke="#0969da" stroke-width="1.4" fill="none"/>
+  <path d="M616 461 L620 467 L624 461" stroke="#0969da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <rect x="392" y="468" width="456" height="60" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="412" y="491" font-size="12.5" font-weight="600" fill="#1f2328">Repository · GORM</text>
+  <text x="412" y="511" font-size="11" fill="#57606a">Preload 用户 / 评论 / 附件，避免 N+1；接口 + 实现分离</text>
+
+  <path d="M620 528 L620 550" stroke="#0969da" stroke-width="1.4" fill="none"/>
+  <path d="M616 545 L620 551 L624 545" stroke="#0969da" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <rect x="392" y="552" width="456" height="36" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="412" y="575" font-size="12" font-weight="600" fill="#1f2328">MySQL · hwt_blog</text>
+  <text x="620" y="575" font-size="11" fill="#57606a">users · articles · comments · files</text>
+</svg>
